@@ -1,0 +1,833 @@
+:root {
+    --color-secundario: #F5E6D3;
+    --color-principal: #3E2723;
+    --color-accion: #2B60DE;
+    --color-accion-oscuro: #1b2650;
+    --color-complementario: #FFAB91;
+    --color-hovers: #ffce1b;
+    --blanco: #ffffff;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--color-principal);
+    background-color: var(--color-secundario);
+}
+
+
+
+
+h1, h2, h3, h4, button {
+    font-family: "Bricolage Grotesque", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+
+}
+
+.nav__menu {
+    position:fixed;
+    width: 95%;
+    color: var(--color-accion);
+    background-color: var(--blanco);
+    padding: 0.3rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius:0 0 15px 15px;
+    z-index: 10;
+}
+
+.nav__division {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    width: 38%;
+    margin: 0 1rem;
+}
+
+.nav__division:last-child {
+    justify-content: end;
+}
+
+.nav__division a{
+    text-decoration: none;
+    color: var(--color-accion);
+    padding: 0.8rem;
+    margin: 0 0.2rem;
+    font-weight: 800;
+    border-radius: 20px;
+}
+
+.nav__division a:hover{
+    background-color: var(--color-complementario);
+}
+
+.division--img {
+    justify-content: center;
+    width: 75px;
+}
+
+.nav__division img {
+    width: 50px;
+    height: 50px;
+}
+
+/*----- INICIO ----*/
+.main--portada {
+    position: relative;
+    background-color: var(--color-complementario);
+}
+
+.portada {
+    position: relative;
+    top: 4rem;
+    padding: 5rem 2rem;
+    width: 100%;
+    height: 120vh;
+    background-image: url(img/SVG/fondo_inicio_claro.svg);
+    background-size: cover;
+    
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+}
+
+.portada h1{
+    color: var(--color-principal);
+    font-size: 6rem;
+    font-weight: 800;
+    width: 60%;
+    padding: 0 1rem;
+    text-shadow: 0.3rem 0.2rem 0 var(--blanco);
+    position: relative;
+    text-wrap: balance;
+    z-index: 2;
+}
+
+.portada--fila {
+    display: flex;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    justify-content: space-between;
+    position: relative;
+    align-items: flex-end;
+}
+
+.portada--fila p:first-child {
+    padding-bottom: 2rem;
+
+}
+
+
+
+.portada--fila p {
+    font-size: 1.3rem;
+    width: 33%;
+    font-weight: 600;
+}
+
+
+
+.producto--portada {
+    background-image: url(img/producto_principal.png);
+    background-size: contain;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centra exactamente la imagen desde su propio eje */
+    width: 30%;
+}
+
+.portada--info {
+    display: flex;
+    width: 37%;
+    justify-content: space-around;
+}
+
+.info--column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 30%;
+    height: 100;
+}
+
+.info--column img {
+    width: 30%;
+    color: var(--color-principal);
+    filter: brightness(0) saturate(100%) invert(10%) sepia(22%) saturate(1554%) hue-rotate(323deg) brightness(93%) contrast(96%);
+}
+
+.info--column p {
+    width: 90%; 
+    text-align: center;
+    text-wrap: balance;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.portada__accion {
+    width: 30%;
+    display: flex;
+    justify-content: center;
+}
+
+.boton {
+    padding: 1rem 3rem;
+    background-color: var(--color-accion);
+    color: var(--blanco);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: "Bricolage Grotesque", sans-serif;
+    text-align: center;
+    border-radius: 25px;
+    font-size: 1rem;
+    box-shadow: 0.4rem 0.4rem 0 var(--color-accion-oscuro);
+}
+
+.boton:hover {
+    opacity: 0.9;
+    color: #3E2723;
+    background-color: var(--color-hovers);
+    box-shadow: 0.4rem 0.4rem 0 var(--color-principal);
+}
+
+
+section {
+    padding: 2rem;
+}
+
+.carrusell {
+    background-color: var(--color-complementario);
+    display: flex;
+    gap: 1rem;
+    padding-left: 0;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    justify-content: space-evenly;
+
+    clip-path: polygon(0% 5%, 100% 0%, 100% 100%, 0% 100%);
+
+
+}
+
+.carrusell::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20px; /* La altura total de la tira del damero */
+    
+    /* Dibujamos el patrón alternando el color oscuro y el claro en 4 cuadrantes */
+    background-image: conic-gradient(
+        #ffffff 0.25turn, 
+        #1a1a1a 0.25turn 0.5turn, 
+        #ffffff 0.5turn 0.75turn, 
+        #1a1a1a 0.75turn
+  );
+}
+
+.carrusell__izq {
+    text-wrap: balance;
+    width: 50%;
+}
+
+.carrusell__texto{
+    padding: 1rem;
+    padding-top: 0;
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+}
+
+.carrusell__texto span {
+    color: var(--color-accion);
+    font-size: 7rem;
+    font-weight: 900;
+    padding-left: 0.5rem;
+    letter-spacing: 0;
+}
+
+.carrusell__izq h2 {
+    font-size: 5.5rem;
+    font-weight: 900;
+    padding: 3rem 0;
+    padding-top: 0;
+}
+
+.carrusell__izq button {
+    padding: 1rem 5rem;
+}
+
+.carrusell__img {
+    position: absolute;
+    display: flex;
+    justify-content: space-around;
+    padding: 1.3rem 1rem;
+    padding-bottom: 0;
+    width: 67%;
+    left: 0;
+    background-color: var(--color-principal);
+    border-radius: 0 10px 10px 0;
+    z-index: 1;
+    border-bottom: 8px solid var(--color-hovers);
+    
+
+}
+
+.carrusell__img img {
+    
+    border: 5px solid var(--color-secundario);
+    border-bottom: none;
+    width: 20%;
+    height: 9rem;
+    border-radius: 8px 8px 0 0;
+}
+
+.carrusell__imagen--principal {
+    height: 90vh;
+    width: 40%;
+    border-radius: 15px;
+    border-left: 10px solid var(--color-secundario);
+    border-top: 10px solid var(--color-secundario);
+
+}
+
+.separador {
+    width: 100%;
+    height: 7rem; /* Controla la altura total de la transición */
+    background-color: var(--color-complementario); /* Color de fondo base */
+    
+
+          /* Pintamos medio cuadro de un color y medio de otro */
+    background-image: conic-gradient(
+        var(--color-principal) 90deg, 
+        var(--color-complementario) 90deg 180deg, 
+        var(--color-principal) 180deg 270deg, 
+        var(--color-complementario) 270deg
+    );
+    
+    /* Define el tamaño exacto de cada cuadro (30px de ancho por 30px de alto) */
+    background-size: 7rem 7rem; 
+}
+
+
+.top {
+    background-color: var(--color-principal);
+}
+
+.top__cafe {
+    width: 100%;
+}
+
+.top__cafe h2{
+    font-size: 5rem;
+    width: 20%;
+    padding-left: 2rem;
+    color: var(--color-secundario);
+}
+
+.top h2{
+    font-size: 5rem;
+    width: 20%;
+    padding-left: 2rem;
+    color: var(--color-secundario);
+}
+
+.top h3{
+    font-size: 2rem;
+    padding: 1rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 5rem;
+    color: var(--color-secundario);
+}
+
+.top__carrusel {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+    
+}
+
+
+.top__product {
+    position: relative;
+    width: 23%;
+    height: 27rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    background-color: var(--color-secundario);
+    border-radius: 20px;
+    overflow: visible;
+    transition: background-color 0.2s ease, transform 0.2s ease, outline 0.2s ease;
+    
+    outline: 5px solid var(--color-accion);
+}
+
+.top__product img {
+    position: absolute;
+    top: -100px;
+    height: 18rem;
+    width: 12rem;
+}
+
+.top__product:hover {
+    transform: scale(1.05);
+    background-color: var(--color-accion);
+    z-index: 1;
+    color: var(--blanco);
+    outline: 5px solid var(--blanco);
+}
+
+.top__info {
+    padding: 3rem 0;
+    padding-bottom: 3rem;
+}
+
+.top__info h4{
+    font-size: 1.6rem;
+    padding: 1rem 0;
+}
+
+.top__info p {
+    text-wrap: balance;
+    padding: 1rem 2rem;
+    padding-top: 0;
+    font-weight: 600;
+    align-items: stretch;
+
+}
+
+.top__libros {
+    padding: 3rem 0;
+    padding-bottom: 2rem;
+}
+
+.top__libros h3{
+    margin-bottom: 3rem;
+}
+
+
+footer {
+    display: flex;
+    justify-content: space-evenly;
+    background-image: url(img/logo-footer2.png);
+    background-size: 20rem;
+    padding: 2rem;
+    background-color: #222;
+    color: var(--blanco);
+}
+
+.footer__apartado {
+    width: 25%;
+}
+
+.footer__apartado a {
+    text-decoration: none;
+    color: var(--color-secundario);
+    padding: 1rem;
+    text-align: center;
+    width: 70%;
+}
+
+.footer__legal {
+    display: flex;
+    flex-direction: column;
+}
+
+footer ul {
+    width: 100%;
+}
+
+footer li {
+    padding: 1rem;
+    text-decoration: none;
+    list-style: none;
+    width: 100%;
+}
+
+.footer__social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer__social a {
+    width: 4rem; 
+    height: 4rem; 
+}
+
+.footer__social svg:hover {
+    fill: var(--color-hovers);
+}
+
+
+.footer__referencias {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.footer__referencias p {
+    line-height: 20px;
+    color: var(--color-secundario);
+}
+
+.footer__referencias p:first-child {
+    font-size: 1.3rem;
+    color: var(--blanco);
+}
+
+
+.footer__legal a:hover{
+    border-bottom: 2px solid var(--color-hovers);
+    color: var(--color-hovers);
+}
+
+/*------- INICIO ------*/
+
+
+/*------- CARTA Y HORARIO ------*/
+.main__horario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-image: url(img/SVG/fondo_inicio.svg);
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.horario h1 {
+    color: var(--color-accion);
+
+    text-shadow: 0.3rem 0.2rem 0 var(--blanco);
+    position: absolute;
+    text-align: left;
+    width: 30%;
+    left: 5%;
+    top: 20%;
+    line-height: 0.8;
+    font-size: 6rem;
+    font-weight: 800;
+}
+
+.horario {
+    margin-top: -20px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    width: 30%;
+    height: 92vh;
+}
+
+.horario__fondo {
+    margin-top: 12rem;
+    display: flex;
+    align-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-image: url(img/horario-fondo2.png);
+    background-size: cover;
+}
+
+.horario--texto {
+    display: flex;
+    padding: 2rem 2rem;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+}
+
+.horario--texto img {
+    width: 20%;
+}
+
+.horario--texto h2 {
+    font-family: "Inconsolata", monospace;
+    font-size: 4rem;
+    text-align: center;
+    line-height: 0.7;
+    padding: 2rem;
+    padding-top: 0;
+    letter-spacing: -2px;
+}
+
+.horario--texto p {
+    font-family: "Inconsolata", monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.horario--texto table {
+    padding-top: 3rem;
+    
+}
+
+.horario--texto td {
+    padding: 0.5rem 2rem;
+    font-family: "Inconsolata", monospace;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.horario--texto td:nth-child(even) {
+    text-align: end;
+}
+
+
+.carta {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    background-color: var(--color-complementario);
+    padding-bottom: 3rem;
+    margin-bottom: 2rem;
+    clip-path: polygon(1% 9%, 95% 4%, 99% 95%, 3% 99%);
+}
+
+.carta caption {
+    font-family: "Bricolage Grotesque", sans-serif;
+    color: var(--blanco);
+    text-transform: uppercase;
+    font-size: 3.5rem;
+    font-weight: 800;
+    padding: 2rem;
+}
+
+.carta th {
+    font-size: 2rem;
+    padding: 1rem;
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+}
+
+.carta td {
+    padding: 1rem;
+}
+
+.carta td:nth-child(odd) {
+font-weight: 700;
+}
+
+.carta td:last-child {
+    text-align: end;
+}
+
+.carta tbody tr:nth-child(odd) {
+    background-color: var(--color-secundario);
+}
+.carta tbody tr:nth-child(even) {
+    background-color: var(--color-secundario);
+}
+
+.mapa {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mapa h2 {
+    color: var(--color-accion);
+    text-shadow: 0.3rem 0.2rem 0 var(--blanco);
+    font-size: 3rem;
+    padding-bottom: 1rem;
+
+}
+
+iframe {
+    width: 70%;
+    border-radius: 15px;
+    border: 8px solid var(--color-accion);
+
+}
+
+/*------- CARTA ------*/
+
+
+/*---CONTACTO---*/
+.main__contacto {
+    width: 100%;
+    padding: 0;
+}
+
+.contenedor__contacto {
+    padding: 0;   /*preguntar porque tengo que poner aqui el padding 0, si lo tengo en el "*" de arriba */
+    display: flex;
+    height: 100vh;
+    
+}
+
+.parte-contacto {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.contenedor__imagen {
+    position: relative;
+    z-index: 1;
+    width: 40%;
+    background-image: url(img/imagen-form.jpg);
+    background-size: cover;
+
+}
+
+.parte-formulario {
+    position: absolute;
+    display: flex;
+    z-index: 2;
+    width: 70%;
+    right: 5rem;
+}
+
+.separador__contacto {
+    height: 100%;
+    width: 20%;
+    background-image: url(img/SVG/contacto-fondo2.svg);
+    background-size:cover;
+
+}
+
+.formulario__contenedor {
+    display: flex;
+    background-color: var(--color-secundario);
+    flex-direction: column;
+    width: 80%;
+    height: 100%;
+    padding: 2rem;
+    padding-top: 5rem;
+}
+
+.formulario__contenedor h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-top: 2rem;
+}
+
+.formulario {
+    width: 100%;
+    height: 100%;
+}
+
+.formulario form{
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1.5rem;
+    text-wrap: balance;
+    width: 100%;
+    height: 100%;
+    align-items:baseline;
+}
+
+.formulario form .boton {
+    margin: 0;
+}
+
+.formulario--contenido {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    height: 20%;
+    margin: 0.5rem;
+    color: var(--color-principal);
+    
+    margin: 0.2rem;
+}
+
+.formulario--contenido label {
+    padding: 0.8rem;
+    font-weight: 600;
+}
+
+.formulario--contenido input {
+    padding: 0.8rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    border: 2px solid var(--color-principal);
+    background-color: var(--color-secundario);
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.formulario--contenido select {
+    background-color: var(--color-secundario);
+    padding: 1rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+}
+
+.formulario--contenido input[type="checkbox"] {
+
+    appearance: none;
+    -webkit-appearance: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 1.4rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    border: 2px solid var(--color-principal);
+    background-color: var(--color-secundario);
+}
+.formulario--contenido input[type="checkbox"]:checked {
+    background-color: var(--color-secundario);
+    box-shadow: inset 0 0 0 10px var(--color-accion);
+}
+
+.formulario--contenido textarea {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+    border: 1px solid var(--color-principal);
+    border-radius: 20px;
+    font-size: 1.1rem;
+    padding: 1rem;
+    padding-top: 0.2rem;
+    padding-bottom: 2rem;
+    min-height: 3.5rem;
+}
+
+.formulario--comunicaciones {
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0;
+    margin: 0;
+}
+
+
+.formulario .boton {
+    width: 80%;
+    letter-spacing: 3px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+
+
+/*---CONTACTO---*/
