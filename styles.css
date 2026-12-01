@@ -60,6 +60,10 @@ header {
     margin: 0 1rem;
 }
 
+.menu-toggle {
+    display: none;
+}
+
 .nav__division:last-child {
     justify-content: end;
 }
@@ -831,3 +835,82 @@ iframe {
 
 
 /*---CONTACTO---*/
+
+/* --- RESPONSIVE ---*/
+@media screen and (max-width: 576px) {
+    /* --- NAV ---*/
+    .nav__menu {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: #fff;
+    }
+
+    .nav__division {
+        font-size: 1.6rem;
+    }
+
+    .nav__division a {
+        margin: 0.2rem 0;
+    }
+
+    .nav__division a:hover {
+        background-color: var(--blanco);
+    }
+
+    /* AQUÍ ESTÁ LA CLAVE: Sube el logo y el botón arriba del todo */
+    .division--img {
+    order: -1; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    }
+
+    .division--img img {
+    max-width: 100px;
+    height: auto;
+    }
+
+    .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    }
+
+    /* Los dos grupos de enlaces quedarán debajo del logo, uno tras otro */
+    .division--enlaces {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    }
+
+    .division--tops {
+        margin-top: 1.6rem;
+        order: 3;
+    }
+
+    .nav__menu.is-open .division--enlaces {
+    display: flex;
+    }
+
+    .division--enlaces a {
+    padding: 0.75rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+    }
+
+    }
+    /* --- NAV ---*/
+
+    /* ---PORTADA --- */
+    
+
+    /* ---PORTADA --- */
+
+
+
+/* --- RESPONSIVE ---*/

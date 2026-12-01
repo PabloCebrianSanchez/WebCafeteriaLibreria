@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-
+    <script src="app.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,14 +16,15 @@
 <body>
     <header>
         <nav class="nav__menu">
-            <div class="nav__division">
+            <div class="nav__division division--enlaces division--tops">
                 <a href="#top-cafe">Top cafes</a>
                 <a href="#top-libros">Top Libros</a>
             </div>
             <div class="nav__division division--img">
                 <img src="img/logo150px.png" alt="Logo de spoiler">
+                <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
             </div>
-            <div class="nav__division">
+            <div class="nav__division division--enlaces">
                 <a href="index.html">Inicio</a>
                 <a href="carta.html">Carta y Horarios</a>
                 <a href="contacto.html">Contacto</a>
